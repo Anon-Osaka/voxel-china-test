@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>体素中国古典建筑群 · 无插件 vs 插件 双链路对比</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="title">
+        <h1>🏯 体素中国古典建筑群</h1>
+        <p class="sub">中轴对称院落 · 主殿/配殿/山门/钟鼓楼/宝塔 · 黄昏光影</p>
+      </div>
+      <div class="controls">
+        <button id="btn-direct" class="active">🖥️ 直出（无插件）</button>
+        <button id="btn-plugin">🧩 经插件</button>
+      </div>
+      <div id="status" class="status">初始化…</div>
+    </header>
+    <aside id="report" class="report hidden">
+      <h3>🧩 插件链路报告</h3>
+      <div id="report-body"></div>
+    </aside>
+    <footer id="hint">拖动旋转 · 滚轮缩放 · 自动环绕</footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

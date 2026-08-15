@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>体素实验场 · demo 导航</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh; background: radial-gradient(1200px 800px at 20% 0%, #1a2034 0%, #0a0c14 55%, #07080d 100%);
+      color: #e8ddc4; font-family: 'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+      display: flex; flex-direction: column; align-items: center; padding: 40px 20px;
+    }
+    h1 { font-size: 30px; letter-spacing: 6px; margin-bottom: 6px; }
+    .sub { opacity: .6; margin-bottom: 34px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; width: 100%; max-width: 1080px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px; padding: 20px 22px; transition: all .2s; position: relative; overflow: hidden;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(240,178,122,.5); background: rgba(255,255,255,.07); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+    .card .icon { font-size: 34px; }
+    .card h2 { font-size: 19px; margin: 10px 0 6px; }
+    .card p { font-size: 13px; opacity: .75; line-height: 1.7; }
+    .card .tag {
+      display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(240,178,122,.15); color: #f0b27a; margin-right: 6px; margin-top: 8px;
+    }
+    .card.new { border-color: rgba(255,122,110,.45); }
+    .card.new::after {
+      content: 'NEW'; position: absolute; top: 12px; right: 12px; font-size: 10px; letter-spacing: 2px;
+      color: #ff7a6e; border: 1px solid rgba(255,122,110,.5); border-radius: 6px; padding: 2px 6px;
+    }
+    footer { margin-top: 36px; font-size: 12px; opacity: .45; }
+  </style>
+</head>
+<body>
+  <h1>🧊 体素实验场</h1>
+  <div class="sub">voxel-china-test · 双链路对比（直出 vs dsh-voxel-2d 插件）· 5 个 demo</div>
+  <div class="grid">
+    <a class="card new" href="/fps.html">
+      <div class="icon">🎮</div>
+      <h2>第一人称恐怖房间</h2>
+      <p>WASD + 鼠标视角 + 体素碰撞 · 触碰门/假墙自动换房（无限变换）· PBR 材质 + 手电/蜡烛光照</p>
+      <span class="tag">第一人称</span><span class="tag">PBR</span><span class="tag">插件</span>
+    </a>
+    <a class="card new" href="/candle.html">
+      <div class="icon">🕯️</div>
+      <h2>精细 3D 蜡烛</h2>
+      <p>融蜡顶 + 滴蜡 + 烧焦烛芯 + 三层火焰（蓝根/橙焰/白芯）· 烛光 flicker 脉动 · 光晕 · 黄铜烛台 · 漂浮微尘</p>
+      <span class="tag">PBR</span><span class="tag">程序化建模</span>
+    </a>
+    <a class="card" href="/haunted.html">
+      <div class="icon">🏚️</div>
+      <h2>恐怖房间 · 无限变换</h2>
+      <p>伪随机房间生成（暗墙/血迹/蜡烛/铁栏）· PBR 材质 · 分区→合成→回验 区域工作流演示</p>
+      <span class="tag">PBR</span><span class="tag">多世界</span>
+    </a>
+    <a class="card" href="/terrain.html">
+      <div class="icon">🏞️</div>
+      <h2>地形沙盘 32×32</h2>
+      <p>噪声高度图 · 水面/沙/草/山分层 · 直出 vs 经插件（32³ 世界）双链路对比</p>
+      <span class="tag">高度图</span><span class="tag">双链路</span>
+    </a>
+    <a class="card" href="/plugin.html">
+      <div class="icon">🧩</div>
+      <h2>建筑群 · 纯插件链路</h2>
+      <p>中国古典建筑群（主殿/配殿/山门/宝塔）经插件导入→校验→三视图→渲染</p>
+      <span class="tag">插件</span>
+    </a>
+    <a class="card" href="/china.html">
+      <div class="icon">🏯</div>
+      <h2>建筑群 · 双模式对比</h2>
+      <p>同一场景：🖥️ 直出 vs 🧩 经插件，右上角切换，右侧插件报告</p>
+      <span class="tag">双链路</span>
+    </a>
+  </div>
+  <footer>插件 API：/@dsh-external/dsh-voxel-2d/api（vite 代理 → 127.0.0.1:3080）</footer>
+</body>
+</html>

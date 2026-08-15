@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>体素地形沙盘 32×32 · 直出 vs 经插件（dsh-voxel-2d）</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="title">
+        <h1>🏞️ 体素地形沙盘 32×32</h1>
+        <p class="sub">噪声高度图 · 水面/沙/草/山分层 · 直出 vs 经插件双链路</p>
+      </div>
+      <div class="controls">
+        <button id="btn-direct" class="active">🖥️ 直出（无插件）</button>
+        <button id="btn-plugin">🧩 经插件（32³ 世界）</button>
+        <a href="/" class="back">← 建筑群</a>
+      </div>
+      <div id="status" class="status">初始化…</div>
+    </header>
+    <aside id="report" class="report hidden">
+      <h3>🧩 插件链路报告（32³）</h3>
+      <div id="report-body"></div>
+    </aside>
+    <footer id="hint">拖动旋转 · 滚轮缩放 · 自动环绕</footer>
+  </div>
+  <script type="module" src="/src/terrain-main.js"></script>
+</body>
+</html>

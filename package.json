@@ -1,0 +1,19 @@
+{
+  "name": "voxel-china-test",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "体素中国古典建筑群：无插件直出 vs 经 dsh-voxel-2d 插件 双链路对比测试",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify:data": "node scripts/verify-data.js"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

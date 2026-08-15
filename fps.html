@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 第一人称恐怖房间 · WASD · 触碰门/假墙换房</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    #fps-ui { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+    #fps-ui .cross { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: rgba(255,255,255,.85); border-radius: 50%; }
+    #fps-hud {
+      position: absolute; left: 14px; top: 14px; color: #cfe0f5; font-size: 12px;
+      background: rgba(10,16,30,.6); padding: 8px 12px; border-radius: 8px; line-height: 1.7;
+      font-family: ui-monospace, monospace; backdrop-filter: blur(4px);
+    }
+    #fps-hud b { color: #f0b27a; }
+    #fps-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 14px; background: rgba(6,8,14,.88); color: #e8ddc4;
+      text-align: center; cursor: pointer; transition: opacity .6s;
+      pointer-events: auto; /* 覆盖父级 pointer-events:none，否则点击全部穿透（锁鼠标失效） */
+    }
+    #fps-overlay.hidden { opacity: 0; pointer-events: none; }
+    #fps-overlay h2 { font-size: 26px; letter-spacing: 4px; color: #ff7a6e; text-shadow: 0 0 24px rgba(255,90,70,.5); }
+    #fps-overlay p { font-size: 14px; opacity: .85; line-height: 2; }
+    #fps-overlay .keys { font-family: ui-monospace, monospace; color: #f0b27a; }
+    #fps-fade { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .5s; pointer-events: none; }
+    #fps-fade.on { opacity: 1; }
+    #fps-trigger { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); font-size: 15px; color: #ffd9a0; text-shadow: 0 0 10px rgba(255,150,60,.8); letter-spacing: 2px; }
+  </style>
+</head>
+<body>
+  <div id="fps-ui">
+    <div class="cross"></div>
+    <div id="fps-hud">…</div>
+    <div id="fps-trigger" style="display:none"></div>
+    <div id="fps-fade"></div>
+    <div id="fps-overlay">
+      <h2>🏚️ 第一人称恐怖房间</h2>
+      <p>
+        <span class="keys">W A S D</span> 移动 · 鼠标转动视角 · <span class="keys">Shift</span> 奔跑<br/>
+        触碰 <b style="color:#4c3823">门</b> 或 <b style="color:#101216">裂纹假墙</b> → 自动进入下一间房（无限变换）<br/>
+        <span style="opacity:.6">点击任意处锁定鼠标开始 · Esc 释放鼠标</span>
+      </p>
+    </div>
+  </div>
+  <script type="module" src="/src/fps-main.js"></script>
+</body>
+</html>

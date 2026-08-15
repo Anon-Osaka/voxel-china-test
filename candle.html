@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🕯️ 精细 3D 蜡烛 · 融蜡/滴蜡/三层火焰/烛光脉动</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    #candle-hud {
+      position: fixed; left: 14px; top: 14px; z-index: 10; color: #e8ddc4; font-size: 12px;
+      background: rgba(10,16,30,.6); padding: 8px 12px; border-radius: 8px; line-height: 1.8;
+      backdrop-filter: blur(4px); font-family: ui-monospace, monospace;
+    }
+    #candle-hud b { color: #f0b27a; }
+    #candle-ctrl { position: fixed; right: 14px; top: 14px; z-index: 10; display: flex; gap: 8px; }
+    #candle-ctrl button {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25);
+      background: rgba(20,26,42,.6); color: #e8ddc4; cursor: pointer; font-size: 13px; backdrop-filter: blur(6px);
+    }
+    #candle-ctrl button.active { background: #c8793a; color: #fff; border-color: #f0b27a; }
+  </style>
+</head>
+<body>
+  <div id="candle-hud">
+    🕯️ 精细蜡烛 <b>v3</b><br/>
+    融蜡顶 · 滴蜡 · 烧焦烛芯 · <b>三层火焰</b>（蓝根/橙焰/白芯）<br/>
+    <b>蜡面法线凹凸</b>（纵向蜡痕纹路）· 反照率（使用痕迹+烧灼）<br/>
+    粗糙度图（滴蜡光滑点）· 烛台雕刻 bump · 烛光 flicker
+  </div>
+  <div id="candle-ctrl">
+    <button id="btn-auto" class="active">⏱️ 自动旋转: 开</button>
+    <button id="btn-flame">🔥 火焰: 开</button>
+  </div>
+  <footer id="hint" style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:10;color:rgba(240,232,208,.75);font-size:12px;text-shadow:0 1px 4px rgba(0,0,0,.8)">拖动旋转 · 滚轮缩放</footer>
+  <script type="module" src="/src/candle-main.js"></script>
+</body>
+</html>
